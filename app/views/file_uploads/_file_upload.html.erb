@@ -1,0 +1,28 @@
+<div id="<%= dom_id file_upload %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Title:</strong>
+    <%= file_upload.title %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Description:</strong>
+    <%= file_upload.description %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">File type:</strong>
+    <%= file_upload.file_type %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Tiny URL:</strong>
+    <%= file_upload.tiny_url %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Uploaded By:</strong>
+    <%= file_upload.user.email %>
+  </div>
+<% if file_upload.uploaded_file.attached? %>
+  <div>
+    <strong class="block font-medium mb-1">File Link:</strong>
+    <%= link_to file_upload.uploaded_file.filename, rails_blob_path(file_upload.uploaded_file, disposition: "attachment") %>
+  </div>
+<% end %>
+</div>
